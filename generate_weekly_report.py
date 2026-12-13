@@ -1,5 +1,5 @@
 import os
-import json
+import time
 from html import escape as h_esc
 from datetime import datetime, timezone, timedelta
 import numpy as np
@@ -66,6 +66,33 @@ def _regime_label_and_color(score: float):
     if score >= 25:
         return "DEFENSIVE", GOLD
     return "RISK-OFF", RED
+
+
+def _download_with_retry(tickers: list, period: str = "15mo", retries: int = 3) -> pd.DataFrame:
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            raw = yf.download(
+                tickers,
+                period=period,
+                interval="1d",
+                auto_adjust=True,
+                progress=False,
+                threads=False,
+            )
+            if raw is not None and not raw.empty:
+                close_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw
+                if isinstance(close_df, pd.Series):
+                    close_df = close_df.to_frame(name=tickers[0])
+                if not close_df.empty:
+                    print(f"Yahoo Finance veri çekildi (deneme {attempt}, satır: {len(close_df)}).")
+                    return close_df
+        except Exception as exc:
+            last_err = exc
+            print(f"Yahoo Finance deneme {attempt} uyarısı: {exc}")
+        if attempt < retries:
+            time.sleep(2 * attempt)
+    raise RuntimeError(f"Yahoo Finance verileri çekilemedi. Son hata: {last_err}")
 
 
 def fetch_fred_series(series_id: str, years_back: int = 3) -> pd.Series:
@@ -224,6 +251,16 @@ def compute_cross_asset_and_anomalies(close_df: pd.DataFrame):
 
 
 def compute_macro_snapshot() -> dict:
+    if not FRED_API_KEY:
+        print("FRED_API_KEY tanımlı değil, makro bölümü yedek değerle geçiliyor.")
+        return {
+            "available": False,
+            "cpi_yoy": "N/A",
+            "fed_funds": "N/A",
+            "real_rate": "N/A",
+            "cpi_date": "-",
+            "fed_date": "-",
+        }
     try:
         cpi_raw = fetch_fred_series("CPIAUCSL", years_back=3)
         cpi_yoy = (cpi_raw.pct_change(12) * 100.0).dropna()
@@ -480,11 +517,7 @@ def generate_weekly_pdf(output_path: str = "weekly_report.pdf") -> str:
     from playwright.sync_api import sync_playwright
 
     all_tickers = sorted({tk for _, tk, _, _ in ANOMALY_SCAN_UNIVERSE} | {"DX-Y.NYB", "GC=F", "HG=F", "HYG", "TLT", "SPY", "^VIX"})
-    raw = yf.download(all_tickers, period="15mo", interval="1d", auto_adjust=True, progress=False, threads=True)
-    if raw is None or raw.empty:
-        raise RuntimeError("Yahoo Finance verileri çekilemedi.")
-
-    close_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw
+    close_df = _download_with_retry(all_tickers, period="15mo", retries=3)
     regime = compute_regime_data(close_df)
     cross_rows, anomalies = compute_cross_asset_and_anomalies(close_df)
     macro = compute_macro_snapshot()
@@ -493,8 +526,11 @@ def generate_weekly_pdf(output_path: str = "weekly_report.pdf") -> str:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1240, "height": 1754}, device_scale_factor=1)
-        page.set_content(html_doc, wait_until="networkidle")
-        page.evaluate("document.fonts.ready")
+        page.set_content(html_doc, wait_until="load", timeout=45000)
+        try:
+            page.evaluate("document.fonts.ready", timeout=10000)
+        except Exception as font_exc:
+            print("Font beklemesi yedeğe düştü:", font_exc)
         page.pdf(
             path=output_path,
             format="A4",
@@ -503,7 +539,8 @@ def generate_weekly_pdf(output_path: str = "weekly_report.pdf") -> str:
         )
         browser.close()
 
-    print("Haftalık PDF rapor üretildi:", output_path)
+    size_kb = os.path.getsize(output_path) / 1024.0 if os.path.exists(output_path) else 0.0
+    print(f"Haftalık PDF rapor üretildi: {output_path} ({size_kb:.1f} KB)")
     return output_path
 
 
