@@ -2,25 +2,1148 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./weekly_report.pdf" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DataTape Research — Weekly Market Brief</title>
+  <title>DataTape Research — Weekly Market Brief & Archive</title>
+  <meta name="description" content="Institutional-grade cross-asset market data, macro monitors, quantitative backtests, and weekly PDF research briefs by DataTape Research (@datatape.official)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
-      margin: 0; height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 16px;
-      background: #060B14; color: #F8FAFC;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    :root {
+      --bg-base: #060B14;
+      --bg-card: rgba(13, 22, 38, 0.84);
+      --bg-elevated: rgba(15, 23, 42, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
-    a {
-      padding: 14px 28px; border-radius: 999px;
-      background: #10B981; color: #060B14;
-      font-weight: 700; text-decoration: none;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, 0.16), transparent 44%),
+        radial-gradient(circle at 14% 26%, rgba(56, 189, 248, 0.15), transparent 46%),
+        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 54px 54px, 54px 54px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- TOP BAR --- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-strong);
+    }
+
+    .logo-bars i {
+      display: block;
+      width: 4px;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(180deg, var(--cyan), var(--emerald));
+    }
+
+    .logo-bars i:nth-child(1) { height: 9px; }
+    .logo-bars i:nth-child(2) { height: 13px; }
+    .logo-bars i:nth-child(3) { height: 17px; }
+    .logo-bars i:nth-child(4) { height: 20px; }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-name span {
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    .handle-chip {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* --- HERO & FEATURED BRIEF --- */
+    .hero {
+      padding: 52px 0 36px 0;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 7px 15px;
+      border-radius: 999px;
+    }
+
+    .badge-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .mono-meta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .accent-bar {
+      width: 76px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.3px;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero-desc {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.58;
+      max-width: 620px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #041016;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.26);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+      gap: 7px;
+    }
+
+    .hero-side {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(11, 19, 36, 0.84));
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .side-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .side-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .side-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 0;
+    }
+
+    .highlights-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .highlights-list li::before {
+      content: "▸";
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .meta-box {
+      background: rgba(6, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .meta-box .k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .meta-box .v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    /* --- EMBEDDED PDF READER --- */
+    .reader-section {
+      padding: 16px 0 44px 0;
+    }
+
+    .reader-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .reader-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 24px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .reader-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reader-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .reader-file {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .reader-body {
+      padding: 20px;
+      background: rgba(6, 11, 20, 0.72);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 640px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      background: #0B1324;
+      display: block;
+    }
+
+    .reader-fallback {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .reader-fallback a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .reader-fallback a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- ARCHIVE SECTION --- */
+    .archive-section {
+      padding: 16px 0 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: #FFFFFF;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      color: #041016;
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+      flex: 0 1 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text-primary);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .report-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .report-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 0 6px 6px 0;
+      background: var(--accent-line, var(--cyan));
+    }
+
+    .report-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    }
+
+    .report-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .cat-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .cat-tag.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .cat-tag.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .report-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .report-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .report-summary {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    .report-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.11);
+    }
+
+    .report-file-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 20px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 40px 0;
+      color: var(--text-dim);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-right {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+      .pdf-frame {
+        height: 500px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-main, .hero-side {
+        padding: 24px;
+      }
+      .nav-link {
+        display: none;
+      }
+      .meta-strip {
+        grid-template-columns: 1fr;
+      }
+      .pdf-frame {
+        height: 420px;
+      }
     }
   </style>
 </head>
 <body>
-  <div>Opening DataTape Weekly Market Brief...</div>
-  <a href="./weekly_report.pdf">Open PDF Report</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="./">
+        <span class="logo-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="brand-name">DataTape<span>Research</span></span>
+      </a>
+      <div class="top-actions">
+        <a class="nav-link" href="#reader">Live Reader</a>
+        <a class="nav-link" href="#archive">Past Reports</a>
+        <a class="handle-chip" href="https://instagram.com/datatape.official" target="_blank" rel="noopener noreferrer">@datatape.official</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker-row">
+          <div class="badge-pill">
+            <span class="dot"></span>
+            WEEKLY MARKET BRIEF
+          </div>
+          <div class="mono-meta" id="latest-issue-meta">LATEST EDITION  •  PDF RESEARCH PORTAL</div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div>
+              <div class="accent-bar"></div>
+              <h1 id="featured-title">Global Cross-Asset &amp; <span>Macro</span> Research Brief</h1>
+              <p class="hero-desc" id="featured-desc">
+                Weekly quantitative breakdown covering equities, real interest rates, commodities, crypto momentum,
+                and statistical market outliers — compiled for clear, noise-free institutional reading.
+              </p>
+            </div>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" id="hero-read-btn" href="#reader" onclick="focusReader(CURRENT_ACTIVE_PDF, CURRENT_ACTIVE_TITLE)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                Read PDF Online
+              </a>
+              <a class="btn btn-secondary" id="hero-download-btn" href="./weekly_report.pdf" download="weekly_report.pdf">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download PDF
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <div>
+              <div class="side-label">Inside This Brief</div>
+              <div class="side-title" id="featured-side-title">Cross-Asset Regime &amp; Quant Signals</div>
+              <p class="side-sub">Structured market coverage distilled into actionable data points.</p>
+            </div>
+
+            <ul class="highlights-list" id="featured-highlights">
+              <li>Cross-asset performance &amp; capital rotation snapshot</li>
+              <li>Inflation, rates &amp; liquidity regime context</li>
+              <li>Backtest drawdowns &amp; statistical outlier highlights</li>
+            </ul>
+
+            <div class="meta-strip">
+              <div class="meta-box">
+                <div class="k">Cadence</div>
+                <div class="v">Weekly</div>
+              </div>
+              <div class="meta-box">
+                <div class="k">Format</div>
+                <div class="v">PDF Brief</div>
+              </div>
+              <div class="meta-box">
+                <div class="k">Access</div>
+                <div class="v" style="color: var(--emerald);">Free</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="reader-section" id="reader">
+      <div class="container">
+        <div class="reader-panel">
+          <div class="reader-header">
+            <div class="reader-title-wrap">
+              <span class="reader-title" id="reader-doc-title">Weekly Market Report</span>
+              <span class="reader-file" id="reader-doc-file">weekly_report.pdf</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" id="reader-open-tab" href="./weekly_report.pdf" target="_blank" rel="noopener noreferrer">
+                Open Fullscreen
+              </a>
+              <a class="btn btn-primary btn-sm" id="reader-download-btn" href="./weekly_report.pdf" download="weekly_report.pdf">
+                Download PDF
+              </a>
+            </div>
+          </div>
+          <div class="reader-body">
+            <iframe
+              id="pdf-viewer"
+              class="pdf-frame"
+              src="./weekly_report.pdf#view=FitH"
+              title="DataTape Research PDF Reader">
+            </iframe>
+            <div class="reader-fallback">
+              <span>If the embedded PDF does not render in your mobile browser, open or download it directly:</span>
+              <a id="fallback-direct-link" href="./weekly_report.pdf" target="_blank" rel="noopener noreferrer">Direct PDF File Link →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Research Repository</div>
+            <h2>Past Reports Archive</h2>
+          </div>
+          <div class="mono-meta" id="archive-count">0 REPORTS INDEXED</div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-tabs" id="category-tabs"></div>
+          <div class="search-box">
+            <input
+              type="search"
+              id="report-search"
+              class="search-input"
+              placeholder="Search briefs, topics, or dates..."
+              aria-label="Search past reports"
+            />
+          </div>
+        </div>
+
+        <div class="archive-grid" id="archive-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>@datatape.official  •  DataTape Research Archive</div>
+      <div class="footer-right">RESEARCH &amp; DATA ONLY  •  NOT FINANCIAL ADVICE</div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Add or reorder weekly PDF briefs below.
+     * The first item is treated as the latest featured edition on the portal.
+     * Keep `./weekly_report.pdf` updated in the repo root for the latest brief.
+     */
+    const REPORTS_ARCHIVE = [
+      {
+        id: "weekly-latest",
+        title: "Weekly Market Brief — Cross-Asset & Quant Digest",
+        date: "DEC 2026",
+        category: "Cross-Asset",
+        accent: "emerald",
+        file: "./weekly_report.pdf",
+        downloadName: "DataTape_Weekly_Market_Brief.pdf",
+        summary: "Latest weekly research edition covering multi-asset momentum, macro rate dynamics, trend filters, and notable statistical market moves.",
+        highlights: [
+          "Multi-asset trend & weekly return overview",
+          "Macro rates & inflation backdrop check",
+          "Key quantitative takeaways for the week ahead"
+        ]
+      }
+      // Example past report entry (uncomment and add actual PDF files in the repo as archive grows):
+      // ,{
+      //   id: "brief-2026-12-06",
+      //   title: "Real Yields, Precious Metals & Equity Breadth",
+      //   date: "DEC 06, 2026",
+      //   category: "Macro & Rates",
+      //   accent: "cyan",
+      //   file: "./reports/2026-12-06_weekly_report.pdf",
+      //   downloadName: "DataTape_Brief_2026_12_06.pdf",
+      //   summary: "Breakdown of inflation-adjusted returns, gold-to-silver dynamics, and index breadth shifts."
+      // }
+    ];
+
+    let CURRENT_ACTIVE_PDF = REPORTS_ARCHIVE[0]?.file || "./weekly_report.pdf";
+    let CURRENT_ACTIVE_TITLE = REPORTS_ARCHIVE[0]?.title || "Weekly Market Report";
+    let SELECTED_CATEGORY = "All";
+    let SEARCH_QUERY = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function selectPdfInReader(fileUrl, titleText, downloadName, scrollToReader = false) {
+      const safeUrl = fileUrl || "./weekly_report.pdf";
+      const safeTitle = titleText || "Weekly Market Report";
+      const dlName = downloadName || safeUrl.split("/").pop() || "weekly_report.pdf";
+
+      CURRENT_ACTIVE_PDF = safeUrl;
+      CURRENT_ACTIVE_TITLE = safeTitle;
+
+      const viewer = document.getElementById("pdf-viewer");
+      const docTitle = document.getElementById("reader-doc-title");
+      const docFile = document.getElementById("reader-doc-file");
+      const openTab = document.getElementById("reader-open-tab");
+      const dlBtn = document.getElementById("reader-download-btn");
+      const fallbackLink = document.getElementById("fallback-direct-link");
+
+      if (viewer) viewer.src = `${safeUrl}#view=FitH`;
+      if (docTitle) docTitle.textContent = safeTitle;
+      if (docFile) docFile.textContent = safeUrl.replace(/^\.\//, "");
+      if (openTab) openTab.href = safeUrl;
+      if (dlBtn) {
+        dlBtn.href = safeUrl;
+        dlBtn.setAttribute("download", dlName);
+      }
+      if (fallbackLink) fallbackLink.href = safeUrl;
+
+      if (scrollToReader) {
+        const el = document.getElementById("reader");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function focusReader(fileUrl, titleText) {
+      selectPdfInReader(fileUrl, titleText, undefined, true);
+    }
+
+    function initFeaturedBrief() {
+      if (!REPORTS_ARCHIVE.length) return;
+      const latest = REPORTS_ARCHIVE[0];
+
+      const metaEl = document.getElementById("latest-issue-meta");
+      const titleEl = document.getElementById("featured-title");
+      const descEl = document.getElementById("featured-desc");
+      const sideTitleEl = document.getElementById("featured-side-title");
+      const highlightsEl = document.getElementById("featured-highlights");
+      const heroDlBtn = document.getElementById("hero-download-btn");
+
+      if (metaEl) metaEl.textContent = `${escapeHtml(latest.date)}  •  ${escapeHtml(latest.category.toUpperCase())}`;
+      if (titleEl) {
+        titleEl.innerHTML = `${escapeHtml(latest.title)}`;
+      }
+      if (descEl) descEl.textContent = latest.summary;
+      if (sideTitleEl) sideTitleEl.textContent = `${latest.category} Digest`;
+
+      if (highlightsEl && Array.isArray(latest.highlights) && latest.highlights.length) {
+        highlightsEl.innerHTML = latest.highlights
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("");
+      }
+
+      if (heroDlBtn) {
+        heroDlBtn.href = latest.file;
+        heroDlBtn.setAttribute("download", latest.downloadName || "weekly_report.pdf");
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedPdf = params.get("pdf");
+      if (requestedPdf) {
+        const cleanRel = requestedPdf.startsWith("./") || requestedPdf.startsWith("http")
+          ? requestedPdf
+          : `./${requestedPdf.replace(/^\/+/, "")}`;
+        const matched = REPORTS_ARCHIVE.find((r) => r.file === cleanRel || r.file.endsWith(`/${requestedPdf}`));
+        selectPdfInReader(
+          cleanRel,
+          matched ? matched.title : `Report — ${requestedPdf}`,
+          matched?.downloadName || requestedPdf
+        );
+      } else {
+        selectPdfInReader(latest.file, latest.title, latest.downloadName);
+      }
+    }
+
+    function renderFilterTabs() {
+      const tabsContainer = document.getElementById("category-tabs");
+      if (!tabsContainer) return;
+
+      const categories = ["All", ...new Set(REPORTS_ARCHIVE.map((r) => r.category).filter(Boolean))];
+      tabsContainer.innerHTML = categories
+        .map((cat) => {
+          const activeClass = cat === SELECTED_CATEGORY ? "active" : "";
+          return `<button type="button" class="filter-btn ${activeClass}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        })
+        .join("");
+
+      tabsContainer.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          SELECTED_CATEGORY = btn.getAttribute("data-cat") || "All";
+          renderFilterTabs();
+          renderArchiveGrid();
+        });
+      });
+    }
+
+    function renderArchiveGrid() {
+      const grid = document.getElementById("archive-grid");
+      const countEl = document.getElementById("archive-count");
+      if (!grid) return;
+
+      const q = SEARCH_QUERY.trim().toLowerCase();
+      const filtered = REPORTS_ARCHIVE.filter((item) => {
+        const catMatch = SELECTED_CATEGORY === "All" || item.category === SELECTED_CATEGORY;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const haystack = `${item.title} ${item.date} ${item.category} ${item.summary}`.toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "REPORT" : "REPORTS"} SHOWN`;
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No research reports matched your current filter or search query.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const accentKey = item.accent || "cyan";
+          const lineColor = accentKey === "emerald"
+            ? "var(--emerald)"
+            : accentKey === "amber"
+              ? "var(--amber)"
+              : "var(--cyan)";
+          const dlName = item.downloadName || item.file.split("/").pop() || "report.pdf";
+
+          return `
+            <article class="report-card" style="--accent-line: ${lineColor};">
+              <div>
+                <div class="report-top">
+                  <span class="cat-tag ${escapeHtml(accentKey)}">${escapeHtml(item.category)}</span>
+                  <span class="report-date">${escapeHtml(item.date)}</span>
+                </div>
+                <h3 class="report-title">${escapeHtml(item.title)}</h3>
+                <p class="report-summary">${escapeHtml(item.summary)}</p>
+              </div>
+              <div class="report-footer">
+                <span class="report-file-meta">${escapeHtml(item.file.replace(/^\.\//, ""))}</span>
+                <div class="card-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    onclick="selectPdfInReader('${escapeHtml(item.file)}', '${escapeHtml(item.title)}', '${escapeHtml(dlName)}', true)">
+                    Read
+                  </button>
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href="${escapeHtml(item.file)}"
+                    download="${escapeHtml(dlName)}">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initFeaturedBrief();
+      renderFilterTabs();
+      renderArchiveGrid();
+
+      const searchInput = document.getElementById("report-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          SEARCH_QUERY = e.target.value || "";
+          renderArchiveGrid();
+        });
+      }
+    });
+  </script>
 </body>
 </html>
